@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Baloo+2:wght@700&family=Nunito:wght@800&display=swap" rel="stylesheet">
+     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@100;400;800&display=swap" rel="stylesheet">
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jai's Portfolio</title>
+    <style>
+        body {
+            background-color: #2C2F48;
+            color: #FFFFFF;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            justify-content: center;   /* horizontal */
+            align-items: center;       /* vertical */
+            height: 100vh;             /* full viewport height */
+            margin: 0;                 /* remove default body margin */
+        }
+
+        .container {
+            display: flex;
+            align-items: center;   /* vertically centers text & image */
+            justify-content: center; /* keeps the whole block centered */
+            gap: 200px;             /* space between text and image */
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .profile-pic {
+            border-radius: 50%;
+            width: 250px;
+            height: 250px;
+            object-fit: cover; /* crop instead of stretch */
+            justify-content: center;
+        }
+
+        .social-icons {
+                display: flex;
+                gap: 20px;
+                align-items: center;
+                justify-content: center;
+        }
+        .social-link {
+            color: #FFF8EB;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;           /* space between icon and text */
+        }
+        .social-link:hover {
+            color: #FF6F61;     /* hover effect on text */
+        }
+        .icon {
+            width: 24px;        /* icon size */
+            height: 24px;
+        }
+
+        .buttons a {
+            display: inline-flex;          /* use flex to center text */
+            justify-content: center;       /* center horizontally */
+            align-items: center;           /* center vertically */
+            
+            width: 150px;                  /* fixed width */
+            height: 38px;                  /* fixed height */
+            
+            background-color: #E5E5E5;
+            color: #000000;
+            text-decoration: none;
+            font-family: 'Nunito', cursive;
+            font-weight: 100;
+            
+            margin: 10px;                  /* spacing between buttons */
+            border-radius: 0px;            /* optional rounded corners */
+            transition: all 0.3s ease;  /* smooth transition for hover */
+        }
+        .buttons a:hover {
+            background-color: #cfcfcf;      /* slightly darker */
+            border-radius: 15px;            /* smoothly curve */
+            transform: translateY(-3px);    /* lift effect */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* soft shadow */
+        }
+
+        .img-button {
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+
+            width: 120px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            position: relative; /* needed for stacking images */
+            overflow: hidden;
+        }
+
+        .img-button img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity 0.4s ease; /* smooth fade */
+        }
+
+        .img-button img.hover {
+            opacity: 0; /* hidden by default */
+        }
+
+        .img-button:hover img.hover {
+            opacity: 1; /* fade in */
+        }
+
+        .img-button:hover img.normal {
+            opacity: 0; /* fade out */
+        }
+
+        .button-grid {
+            display: flex;
+            gap: 15px;          /* spacing between buttons */
+            flex-wrap: wrap;    /* allow wrapping if screen is too small */
+            justify-content: center; /* center them horizontally */
+        }
+
+        h1, h2 {
+            font-family: 'Fredoka One', cursive;
+            color: #FFF8EB;
+            text-shadow: 2px 2px 4px #000000;
+            /* text-align: left;   align left */
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .paragraph-header{
+            font-family: 'Baloo 2', cursive;
+            color: #FFF8EB;
+            text-shadow: 2px 2px 4px #000000;
+            font-weight: bold;
+            font-size: 19px;
+
+            max-width: 800px;   /* limit the width */
+            line-height: 2;   /* optional, makes lines more readable */
+            word-wrap: break-word; /* wrap long words if necessary */
+            white-space: normal;   /* allow wrapping to new lines */
+
+            width: 100%;        /* let it stretch full width */
+            text-align: center;      /* center the text */
+            margin: 0 auto;          /* optional: center the container horizontally */
+        }
+
+        .paragraph{
+            font-family: 'Baloo 2', cursive;
+            color: #FFF8EB;
+            text-shadow: 2px 2px 4px #000000;
+            font-weight: bold;
+            font-size: 19px;
+
+            max-width: 800px;   /* limit the width */
+            line-height: 2;   /* optional, makes lines more readable */
+            word-wrap: break-word; /* wrap long words if necessary */
+            white-space: normal;   /* allow wrapping to new lines */
+
+            width: 100%;        /* let it stretch full width */
+            text-align: center;      /* center the text */
+            margin: 0 auto;          /* optional: center the container horizontally */
+        }
+
+        .line {
+            height: 1px;                /* thickness */
+            background-color: #FFF8EB;  /* color */
+            width: 50%;                  /* length */
+            margin: 20px auto;           /* center horizontally */
+        }
+
+        .project-pic {
+            border-radius: 0%;
+            width: auto;
+            height: auto;
+            
+            object-fit: contain; /* crop instead of stretch */
+            justify-content: center;
+            margin: 40px auto;   /* 20px top & bottom, auto left/right (centers it) */
+        }
+
+        .labels-container {
+            display: flex;         /* puts label boxes side by side */
+            gap: 10px;             /* spacing between boxes */
+            flex-wrap: wrap;       /* allows wrapping on smaller screens */
+            justify-content: center; /* center the labels container */
+            gap: 25px;           /* space between boxes */
+        }
+
+        .label-box {
+            display: inline-flex;      /* make it shrink to fit its content */
+            border-radius: 8px;        /* rounded edges */
+            overflow: hidden;          /* keeps pill shape */
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .label-box div {
+            padding: 2px 12px;         /* controls box size (smaller than before) */
+            color: white;
+        }
+
+        .label-category {
+            background-color: #4a4a4a; /* gray */
+        }
+
+        .label-game {
+            background-color: #e754e7; /* pink */
+        }
+
+        .label-unity {
+            background-color: #f36b2f; /* orange like Unity */                
+        }
+
+        .label-unity {
+            background-color: #f36b2f; /* orange like Unity */                
+        }
+
+        .label-csharp {
+            background-color: #28a745; /* green */
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-text">
+        <h1>Hello There!</h1>
+        <h2>I'm Jai</h2>
+    </div>
+    <img src="Images\Jai.jpeg" alt="Profile picture of Jai" class="profile-pic">
+</div>
+
+<div class="social-icons">
+    <a href="mailto:jahanath99@gmail.com" class="social-link">
+        <img src="Images/mail.svg" alt="Email Icon" class="icon"> Email
+    </a>
+
+    <a href="https://www.instagram.com/jai16_" target="_blank" class="social-link">
+        <img src="Images/instagram.svg" alt="Instagram Icon" class="icon"> Instagram
+    </a>
+</div>
+
+<div class = "line"> </div>
+
+<div class = "paragraph-header">
+    <p>Hey there! I'm Jai, a game developer passionate about design, mechanics, storytelling, and code. I love crafting immersive worlds and fine-tuning gameplay to create experiences that stick with players.</p>
+</div>
+
+<div class = "line"> </div>
+
+<div class="buttons">
+
+    <a href="index.html">Projects</a>
+    <a href="career.html">Career</a>
+    <a href="skills.html">Skills</a>
+    <a href="pixelart.html">Pixel Art</a>
+    
+    <!-- Add the actual links to your pages -->
+    <!-- Example:
+    #Projects</a>
+    -->
+</div>
+
+<div class = "line"> </div>
+
+<div class = "paragraph-header">
+    <p>Browse through a selection of my projects with the buttons below!</p>
+</div>
+
+<div class="button-grid">
+
+  <button class="img-button" onclick="toggleParagraph('Way Home')">
+    <img class="normal" src="Images/WayHome.png" alt="Way Home">
+    <img class="hover" src="Images/WAY HOME.png" alt="Way Home Hover">
+  </button>
+
+  <button class="img-button" onclick="toggleParagraph('DungeonRun')">
+    <img class="normal" src="Images/DungeonRun.png" alt="Dungeon Run">
+    <img class="hover" src="Images/DungoenRunText.png" alt="Dungeon Run Hover">
+  </button>
+
+  <button class="img-button" onclick="toggleParagraph('Balls')">
+    <img class="normal" src="Images/Balls.png" alt="Balls">
+    <img class="hover" src="Images/BallsText.png" alt="Balls Hover">
+  </button>
+
+  <button class="img-button" onclick="toggleParagraph('Marathon Soldier')">
+  <img class="normal" src="Images/MarathonSoldier.png" alt="Marathon Soldier">
+  <img class="hover" src="Images/MarathonSoldierText.png" alt="Marathon Soldier Hover">
+</button>
+
+<button class="img-button" onclick="toggleParagraph('Tuah Dungoen')">
+  <img class="normal" src="Images/TuahDungoen.png" alt="Tuah Dungoen">
+  <img class="hover" src="Images/TuahDungoenText.png" alt="Tuah Dungoen Hover">
+</button>
+
+<button class="img-button" onclick="toggleParagraph('Johnnys Rampage')">
+  <img class="normal" src="Images/JohnnysRampage.png" alt="Johnny's Rampage">
+  <img class="hover" src="Images/JohnnysRampageText.png" alt="Johnny's Rampage Hover">
+</button>
+
+<button class="img-button" onclick="toggleParagraph('Pagan')">
+  <img class="normal" src="Images/Pagan.png" alt="Pagan">
+  <img class="hover" src="Images/PaganText.png" alt="Pagan Hover">
+</button>
+
+</div>
+
+<!-- --------------------------------------------------------------------------------------------------------------------- -->
+
+<div class="paragraph" id="Way Home" style="display: none;">
+
+    <div class = "line" style="width:100%"> </div>
+
+    <div><img src="Images/WAY HOME.avif" class="project-pic"></div>
+
+    <!-- Only the label here -->
+    <div class="labels-container">
+        
+        <div class="label-box">
+            <div class="label-category">Category</div>
+            <div class="label-game">Game</div>
+        </div>
+
+        <div class="label-box">
+            <div class="label-category">Engine</div>
+            <div class="label-unity">Unity</div>
+        </div>
+
+        <div class="label-box">
+            <div class="label-category">Language</div>
+            <div class="label-csharp">C#</div>
+        </div>
+        
+    </div>
+
+    <p>Way Out is a 2D multiplayer cooperative game that I developed with my teammates to demonstrate the joy of collaboration and shared gameplay. The game is designed to encourage players to work together to reach their goals and complete the game.</p>
+    <p>Players will come across challenges and puzzles throughout the game, ensuring both players must stick together to survive.</p>
+    <p>As part of this group project, I contribute to both the design and programming aspects.</p>
+
+    <div>
+        <iframe width="560" height="315" 
+            src="https://www.youtube.com/embed/Bj4Fj1BayFk"
+            title="YouTube video player" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</div>
+
+<!----------------------------------------------------------------------------------------------------------------------- -->
+
+<div class="paragraph" id="DungeonRun" style="display: none;">
+
+    <div class = "line" style="width:100%"> </div>
+
+    <div>
+        <img src="Images/Dungeon Run.avif" class = "project-pic">
+    </div>
+
+    <!-- Only the label here -->
+    <div class="labels-container">
+        
+        <div class="label-box">
+            <div class="label-category">Category</div>
+            <div class="label-game">Game</div>
+        </div>
+
+        <div class="label-box">
+            <div class="label-category">Library</div>
+            <div class="label-unity">SFML</div>
+        </div>
+
+        <div class="label-box">
+            <div class="label-category">Language</div>
+            <div class="label-csharp">C#</div>
+        </div>
+        
+    </div>
+
+    <p>Dungeon Run is a 2D platform game developed from scratch using Microsoft Visual Studio and the SFML library.</p>
+
+    <p>During this project,I faced many challenges implementing basic mechanics like running and jumping, as I was more familiar with game engines like Unity. However, this experience helped me improve my programming skills and pushed me to grow technically.</p>
+    
+
+    <div>
+        <iframe width="560" height="315" 
+            src="https://www.youtube.com/embed/DKTj6CvC9dY"
+            title="YouTube video player" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</div>
+
+<!-- --------------------------------------------------------------------------------------------------------------------- -->
+
+<div class="paragraph" id="Balls" style="display: none;">
+
+    <div class = "line" style="width:100%"> </div>
+
+    <div>
+        <img src="Images/Balls.avif" class = "project-pic">
+    </div>
+
+    <!-- Only the label here -->
+    <div class="labels-container">
+        
+        <div class="label-box">
+            <div class="label-category">Category</div>
+            <div class="label-game">Game</div>
+        </div>
+
+        <div class="label-box">
+            <div class="label-category">Engine</div>
+            <div class="label-unity">Unity</div>
+        </div>
+
+        <div class="label-box">
+            <div class="label-category">Language</div>
+            <div class="label-csharp">C#</div>
+        </div>
+        
+    </div>
+
+    <p>Balls is a 2D puzzle game where players build platforms to guide a ball to its goal. Players must carefully manage their resources to purchase the platforms they need.</p>
+
+    <p>As part of this group project, I contributed to both the design and programming aspects.</p>
+    
+
+    <div>
+        <iframe width="560" height="315" 
+            src="https://www.youtube.com/embed/nxSnFoFMcEA"
+            title="YouTube video player" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</div>
+
+<!-- ------------------------------------------------------------------------------------------------------------------------->
+
+<div class="paragraph" id="Marathon Soldier" style="display: none;">
+
+    <div class = "line" style="width:100%"> </div>
+
+    <div>
+        <img src="Images/Marathon Soldier.avif" class = "project-pic">
+    </div>
+
+    <!-- Only the label here -->
+    <div class="labels-container">
+        
+        <div class="label-box">
+            <div class="label-category">Category</div>
+            <div class="label-game">Board Game</div>
+        </div>
+        
+    </div>
+
+    <p>Marathon Soldier is a simple board game made from manila card and soldier miniatures, created for my Gameplay Subject.</p>
+
+    <p>In this fun racing game, players compete to be the first to complete 4 laps around the board (the number of rounds varies based on player count). Players land on colored squares that offer rewards (blue) or punishments (red) as they move around the board.</p>
+    
+
+    <div>
+        <iframe width="560" height="315" 
+            src="https://www.youtube.com/embed/C8ja-Dm8GLo"
+            title="YouTube video player" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</div>
+
+<!-- --------------------------------------------------------------------------------------------------------------------- -->
+
+<div class="paragraph" id="Tuah Dungoen" style="display: none;">
+
+    <div class = "line" style="width:100%"> </div>
+
+    <div>
+        <img src="Images/Tuah Dungeon.avif" class = "project-pic">
+    </div>
+
+    <!-- Only the label here -->
+    <div class="labels-container">
+        
+        <div class="label-box">
+            <div class="label-category">Category</div>
+            <div class="label-game">Game</div>
+        </div>
+
+        <div class="label-box">
+            <div class="label-category">Engine</div>
+            <div class="label-unity">Unity</div>
+        </div>
+
+        <div class="label-box">
+            <div class="label-category">Language</div>
+            <div class="label-csharp">C#</div>
+        </div>
+        
+    </div>
+
+    <p>This project was developed for my Workshop 2 (Mini FYP), where I worked as a programmer in a four-member team.</p>
+
+    <p>Tuah's Dungeon is an isometric puzzle game where players explore a dungeon, solving puzzles to progress through the game. As the programmer, I developed the core mechanics, including the player controls and puzzle systems.</p>
+    
+
+    <div>
+        <iframe width="560" height="315" 
+            src="https://www.youtube.com/embed/0ANnVgJ4Mrc"
+            title="YouTube video player" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</div>
+
+<!-- --------------------------------------------------------------------------------------------------------------------- -->
+
+<div class="paragraph" id="Johnnys Rampage" style="display: none;">
+
+    <div class = "line" style="width:100%"> </div>
+
+    <div>
+        <img src="Images/Johnnys Rampage.avif" class = "project-pic">
+    </div>
+
+    <!-- Only the label here -->
+    <div class="labels-container">
+        
+        <div class="label-box">
+            <div class="label-category">Category</div>
+            <div class="label-game">Game</div>
+        </div>
+
+        <div class="label-box">
+            <div class="label-category">Engine</div>
+            <div class="label-unity">Unity</div>
+        </div>
+
+        <div class="label-box">
+            <div class="label-category">Language</div>
+            <div class="label-csharp">C#</div>
+        </div>
+        
+    </div>
+
+    <p>Johnny’s Rampage is a top-down shooter developed as my final-year project. The purpose of this project is to demonstrate the fun factor of a top-down shooter by offering a variety of weapons for players to choose from in order to defeat enemies.</p>    
+    <p>This game marks my first attempt at implementing AI and a weapon system. For the AI, I utilized a NavMesh to control enemy behaviors such as patrolling, walking, and chasing.</p>
+    <p>Regarding the weapon system, I implemented shooting mechanics using raycasting. I designed a flexible script that allows for easy modification of variables, enabling it to support different weapons with distinct attributes such as magazine capacity and reload time.</p>
+
+    <div>
+
+        <iframe width="560" height="315" 
+            src="https://www.youtube.com/embed/z3RtLTRyUxA"
+            title="YouTube video player" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</div>
+<!-- --------------------------------------------------------------------------------------------------------------------- -->
+
+<div class="paragraph" id="Pagan" style="display: none;">
+
+    <div class = "line" style="width:100%"> </div>
+
+    <div>
+        <img src="Images/Pagan.avif" class = "project-pic">
+    </div>
+
+    <!-- Only the label here -->
+    <div class="labels-container">
+        
+        <div class="label-box">
+            <div class="label-category">Category</div>
+            <div class="label-game">Game</div>
+        </div>
+
+        <div class="label-box">
+            <div class="label-category">Engine</div>
+            <div class="label-unity">Unreal</div>
+        </div>
+        
+    </div>
+
+    <p>Pagan is a game I developed alongside my colleagues during my internship at Nimbus Games. It is an anthology of first-person horror escape room experiences, forming part of The Cerebral Escape Series.</p>    
+    <p>This project marked my first experience with Unreal Engine, and it has been an exciting journey learning and working with the engine.</p>
+    <p>As part of the team, I contributed as the team lead, designer, narrative designer, sound engineer, and animator, playing a key role in shaping the game's vision and execution. The project is still in development, and updates, along with the release date, can be followed on 
+    <a href="https://store.steampowered.com/app/2987870/Cerebral_Escape_Series_Vol_1/" 
+    target="_blank" 
+    style="color: #ffffff; text-decoration: underline;">
+    Nimbus Games'
+    </a> Steam page.</p>
+
+</div>
+
+<!-- --------------------------------------------------------------------------------------------------------------------- -->
+<script>
+    function toggleParagraph(id) 
+    {
+        const para = document.getElementById(id);
+        
+        if (para.style.display === "block") {
+            // If already visible, hide it
+            para.style.display = "none";
+        } else {
+            // Hide all paragraphs first
+            const paragraphs = document.querySelectorAll(".paragraph");
+            paragraphs.forEach(p => p.style.display = "none");
+            
+            // Show only the one that was clicked
+            para.style.display = "block";
+        }
+}
+</script>
+
+</body>
+</html>
